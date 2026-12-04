@@ -3,157 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Segurança: o GitHub Pages não deixa configurar cabeçalhos HTTP,
+     então a política de conteúdo vai aqui. Só carrega o que é do próprio site,
+     e iframes apenas do próprio site e do Power BI. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <title>Leomar Deitos — Analista de Dados e Especialista em Power BI</title>
 <meta name="description" content="Especialista em Power BI. Dashboards interativos e automatizados para Financeiro, Logística, RH, Vendas e Contábil.">
 <meta name="author" content="Leomar Deitos">
-<meta name="theme-color" content="#1C1B19">
+<meta name="theme-color" content="#0c0d10">
+<link rel="canonical" href="https://leo-deitos.github.io/portfolio/">
 
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://leo-deitos.github.io/portfolio/">
 <meta property="og:title" content="Leomar Deitos — Analista de Dados e Especialista em Power BI">
-<meta property="og:description" content="Dashboards interativos e automatizados para diferentes áreas de negócio.">
-<meta property="og:image" content="assets/img/logo.png">
+<meta property="og:description" content="Dashboards interativos e automatizados para Financeiro, Logística, RH e Vendas.">
+<meta property="og:image" content="https://leo-deitos.github.io/portfolio/assets/img/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/v2.css">
 </head>
 <body>
 
 <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- ======================= TOPO ======================= -->
+<!-- ============ TOPO ============ -->
 <header class="topo" id="topo">
-  <div class="container topo__interno">
-    <a class="topo__marca" href="#inicio">
-      <img src="assets/img/logo.png" alt="" class="topo__logo" data-bind="site.logo:src">
-      <span data-bind="site.nomeMenu">Leomar Deitos</span>
+  <div class="container topo__in">
+    <a class="marca" href="#inicio" aria-label="Início">
+      <img src="assets/img/logo.png" alt="" width="30" height="30">
+      <span data-c="site.nomeMenu">Leomar Deitos</span>
     </a>
 
-    <button class="topo__botao-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
-      <span class="sr-only">Abrir menu</span>
-      <span class="hamburguer" aria-hidden="true"></span>
-    </button>
-
-    <nav class="topo__nav" id="menu-principal" aria-label="Navegação principal">
-      <a href="#sobre-mim">Sobre mim</a>
+    <nav class="nav" id="menu" aria-label="Navegação principal">
+      <a href="#sobre-mim">Sobre</a>
       <a href="#habilidades">Habilidades</a>
       <a href="#projetos">Projetos</a>
       <a href="#ajuda">Serviços</a>
-      <a href="#contato" class="topo__cta">Contato</a>
+      <a href="#contato">Contato</a>
     </nav>
+
+    <div class="topo__dir">
+      <button class="busca-btn" type="button" id="abrir-paleta" aria-label="Buscar projetos e seções">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="txt">Buscar…</span><kbd id="atalho">Ctrl K</kbd>
+      </button>
+      <a class="btn btn--pri btn--sm" href="#contato">Vamos conversar</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span class="sr-only">Abrir menu</span></button>
+    </div>
   </div>
 </header>
 
 <main id="conteudo">
 
-  <!-- ======================= HERO ======================= -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="inicio">
-    <div class="hero__brilho" aria-hidden="true"></div>
     <div class="hero__grade" aria-hidden="true"></div>
+    <div class="hero__brilho" aria-hidden="true"></div>
 
-    <div class="container hero__interno">
-      <div class="hero__texto">
-        <p class="hero__rotulo" data-bind="hero.rotulo">Analista de Dados · Analytics Engineer</p>
-        <h1 class="hero__nome">
-          <span class="verde" data-bind="hero.nomeDestaque">Leomar</span>
-          <span data-bind="hero.nomeResto">Deitos</span>
+    <div class="container hero__in">
+      <div>
+        <div class="hero__selo revela">
+          <img src="assets/img/perfil-2.webp" alt="" width="28" height="28">
+          <span class="pill pill--ok"><span class="ponto"></span>Disponível</span>
+          <span class="sep"></span>
+          <span data-c="hero.rotulo">Analista de Dados · Analytics Engineer</span>
+        </div>
+
+        <h1 class="revela">
+          Dados que a operação<br><span class="grad">confia para decidir.</span>
         </h1>
-        <p class="hero__subtitulo" data-bind="hero.subtitulo">
+
+        <p class="hero__sub revela" data-c="hero.subtitulo">
           Especialista em Power BI. Desenvolvo dashboards interativos e automatizados para diferentes áreas de negócio.
         </p>
-        <div class="hero__acoes">
-          <a class="btn btn--primario" href="#sobre-mim" data-bind="hero.botaoTexto|hero.botaoHref:href">Sobre mim</a>
-          <a class="btn btn--secundario" href="#projetos" data-bind="hero.botaoSecundarioTexto|hero.botaoSecundarioHref:href">Ver projetos</a>
+
+        <div class="hero__acoes revela">
+          <a class="btn btn--pri" href="#projetos">
+            Ver projetos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--sec" href="#contato">Falar comigo</a>
+        </div>
+
+        <div class="hero__stack revela" aria-label="Ferramentas">
+          <span class="hero__stack-rot">Stack</span>
+          <span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Power Query</span>
+          <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Excel</span><span class="pill">Google Sheets</span>
         </div>
       </div>
 
-      <div class="hero__foto-area">
-        <div class="hero__foto-anel" aria-hidden="true"></div>
-        <img class="hero__foto" id="hero-foto" src="assets/img/perfil-2.webp" alt="Foto de Leomar Deitos">
+      <!-- Card "pasta de trabalho": números calculados do próprio conteúdo do site -->
+      <div class="wb revela" aria-label="Resumo do portfólio">
+        <div class="wb__barra">
+          <div class="wb__luzes" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="wb__abas" aria-hidden="true"><span class="on">Resumo</span><span>Projetos</span><span>Indicadores</span></div>
+        </div>
+        <div class="wb__fx" aria-hidden="true"><span class="cel">B2</span><b>fx</b><span>=CONT.SE(Projetos[Visível]; VERDADEIRO)</span></div>
+        <div class="wb__corpo">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__rot">Painéis publicados</div><div class="kpi__val num" id="kpi-paineis">–</div><div class="kpi__nota">interativos</div></div>
+            <div class="kpi"><div class="kpi__rot">Áreas de negócio</div><div class="kpi__val num" id="kpi-areas">–</div><div class="kpi__nota">atendidas</div></div>
+            <div class="kpi"><div class="kpi__rot">Indicadores</div><div class="kpi__val num" id="kpi-ind">–</div><div class="kpi__nota">documentados</div></div>
+          </div>
+          <div class="mini">
+            <div class="mini__topo"><span class="mini__titulo">Projetos por área</span><span class="mini__fonte">fonte: este portfólio</span></div>
+            <div class="barras" id="barras-areas"></div>
+          </div>
+        </div>
+        <div class="wb__status" aria-hidden="true">
+          <span><i class="ponto"></i>Pronto</span>
+          <span>Fonte: data/conteudo.json</span>
+          <span class="num" id="wb-soma">Soma: –</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================= SOBRE MIM ======================= -->
+  <!-- ============ SOBRE ============ -->
   <section class="secao" id="sobre-mim">
-    <div class="container">
-      <h2 class="titulo-barra" data-bind="sobre.titulo">Sobre mim:</h2>
-
-      <div class="sobre__grade">
-        <div class="sobre__numero-bloco">
-          <span class="sobre__numero" data-bind="sobre.numero">5+</span>
-          <span class="sobre__numero-legenda" data-bind="sobre.numeroLegenda">anos dentro da operação, não só do relatório</span>
+    <div class="container sobre">
+      <figure class="sobre__foto revela">
+        <img src="assets/img/perfil-2.webp" alt="Foto de Leomar Deitos" loading="lazy" id="foto-sobre">
+        <figcaption class="sobre__crach"><div><strong>Leomar Deitos</strong><span>Contabilidade · Dados · Power BI</span></div></figcaption>
+      </figure>
+      <div>
+        <div class="cab cab--curto revela">
+          <span class="cab__eyebrow">Sobre mim</span>
+          <h2>Conheço o dado onde ele nasce.</h2>
         </div>
-        <div class="sobre__texto-bloco">
-          <p class="sobre__texto" data-bind="sobre.texto"></p>
-          <p class="sobre__texto sobre__texto--secundario" data-bind="sobre.textoComplementar"></p>
+        <div class="sobre__num revela"><b data-c="sobre.numero">5+</b><span data-c="sobre.numeroLegenda">anos dentro da operação, não só do relatório</span></div>
+        <div class="sobre__txt revela">
+          <p data-c="sobre.texto"></p>
+          <p data-c="sobre.textoComplementar"></p>
         </div>
+        <div class="citacao revela">Painel bonito com número errado é prejuízo com boa apresentação.</div>
       </div>
     </div>
   </section>
 
-  <!-- ======================= HABILIDADES ======================= -->
+  <!-- ============ HABILIDADES ============ -->
   <section class="secao secao--alt" id="habilidades">
     <div class="container">
-      <h2 class="titulo-barra" data-bind="habilidades.titulo">Principais habilidades:</h2>
-      <div class="grade-habilidades" id="lista-habilidades"></div>
+      <div class="cab revela">
+        <span class="cab__eyebrow">Habilidades</span>
+        <h2>Do chão da operação ao painel publicado.</h2>
+        <p>Modelagem, design e gestão — com validação antes de qualquer conclusão.</p>
+      </div>
+      <div class="bento" id="lista-habilidades"></div>
     </div>
   </section>
 
-  <!-- ======================= PROJETOS ======================= -->
+  <!-- ============ PROJETOS ============ -->
   <section class="secao" id="projetos">
     <div class="container">
-      <h2 class="titulo-barra" data-bind="projetos.titulo">Explore alguns projetos que já desenvolvi:</h2>
-      <p class="secao__subtitulo" data-bind="projetos.subtitulo"></p>
-      <div class="grade-projetos" id="lista-projetos"></div>
+      <div class="cab revela">
+        <span class="cab__eyebrow">Projetos</span>
+        <h2>Painéis que você pode abrir e explorar.</h2>
+        <p data-c="projetos.subtitulo">Painéis publicados no Power BI Service. Clique para abrir o relatório interativo.</p>
+      </div>
+
+      <div class="ferramentas revela">
+        <div class="chips" id="filtros" role="group" aria-label="Filtrar por área"></div>
+        <div class="ferr__dir">
+          <label class="campo-busca">
+            <span class="sr-only">Buscar projeto</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="busca-proj" placeholder="Buscar indicador ou projeto" autocomplete="off">
+          </label>
+          <div class="seg" role="group" aria-label="Modo de visualização">
+            <button type="button" data-vista="cards" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cards
+            </button>
+            <button type="button" data-vista="tabela" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Planilha
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <div id="area-projetos"></div>
     </div>
   </section>
 
-  <!-- ======================= COMO POSSO AJUDAR ======================= -->
+  <!-- ============ SERVIÇOS ============ -->
   <section class="secao secao--alt" id="ajuda">
     <div class="container">
-      <h2 class="titulo-barra" data-bind="ajuda.titulo">Como posso te ajudar:</h2>
-      <div class="grade-ajuda" id="lista-ajuda"></div>
+      <div class="cab revela">
+        <span class="cab__eyebrow">Serviços</span>
+        <h2>Como posso te ajudar.</h2>
+        <p>Para pequenas e médias empresas que ainda montam relatório na mão.</p>
+      </div>
+      <div class="servicos" id="lista-ajuda"></div>
+
+      <p class="processo-tit revela">Como eu trabalho</p>
+      <ol class="processo revela">
+        <li class="passo"><span class="passo__n">01</span><h4>Diagnóstico</h4><p>Processo atual, quem executa, volume, tempo gasto e onde o erro aparece.</p></li>
+        <li class="passo"><span class="passo__n">02</span><h4>Proposta</h4><p>Menor solução útil, com o ganho estimado e o que fica fora do escopo.</p></li>
+        <li class="passo"><span class="passo__n">03</span><h4>Construção</h4><p>Entregas pequenas, validadas contra a base: total de saída fecha com a origem.</p></li>
+        <li class="passo"><span class="passo__n">04</span><h4>Entrega</h4><p>Dicionário de medidas, guia de uso e responsável definido na sua equipe.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ======================= CONTATO ======================= -->
+  <!-- ============ CONTATO ============ -->
   <section class="secao" id="contato">
     <div class="container">
-      <h2 class="titulo-barra" data-bind="contato.titulo">Entre em contato comigo:</h2>
-      <p class="secao__subtitulo" data-bind="contato.subtitulo"></p>
-      <div class="grade-contato" id="lista-contato"></div>
+      <div class="cta revela">
+        <div>
+          <span class="cab__eyebrow">Contato</span>
+          <h2>Seu próximo painel começa com uma conversa.</h2>
+          <p data-c="contato.subtitulo">Aberto a projetos, freelas e conversas sobre dados.</p>
+        </div>
+        <div class="contatos" id="lista-contato"></div>
+      </div>
     </div>
   </section>
-
 </main>
 
 <footer class="rodape">
-  <div class="container rodape__interno">
-    <p class="rodape__texto"><span data-bind="rodape.texto">Leomar Deitos · Analista de Dados</span> · <span id="ano"></span></p>
-    <p class="rodape__nota" data-bind="rodape.nota"></p>
+  <div class="container rodape__in">
+    <p><span data-c="rodape.texto">Leomar Deitos · Analista de Dados</span> · <span id="ano"></span></p>
+    <p data-c="rodape.nota">Os painéis são demonstrações com dados fictícios ou anonimizados.</p>
+    <p>Conteúdo atualizado em <span id="atualizado" class="num">—</span></p>
   </div>
 </footer>
 
-<!-- ======================= MODAL DE VISUALIZAÇÃO ======================= -->
+<!-- ============ MODAL DO PAINEL ============ -->
 <div class="modal" id="modal" hidden>
-  <div class="modal__fundo" data-fechar-modal></div>
+  <div class="modal__fundo" data-fechar></div>
   <div class="modal__caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
     <div class="modal__topo">
       <h3 class="modal__titulo" id="modal-titulo"></h3>
-      <div class="modal__acoes">
-        <a class="btn btn--pequeno btn--secundario" id="modal-abrir" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
-        <button class="modal__fechar" type="button" data-fechar-modal aria-label="Fechar">&times;</button>
-      </div>
+      <a class="btn btn--sec btn--sm" id="modal-nova-aba" href="#" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">&times;</button>
     </div>
     <div class="modal__corpo" id="modal-corpo"></div>
   </div>
 </div>
 
+<!-- ============ PALETA DE COMANDOS ============ -->
+<div class="paleta" id="paleta" hidden>
+  <div class="modal__fundo" data-fechar-paleta></div>
+  <div class="paleta__caixa" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="paleta__entrada">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="paleta-busca" placeholder="Buscar projeto, indicador ou seção…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paleta-lista">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="paleta__lista" id="paleta-lista" role="listbox"></ul>
+    <div class="paleta__rodape"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></div>
+  </div>
+</div>
+
 <script src="assets/js/conteudo-padrao.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/v2.js"></script>
 </body>
 </html>
